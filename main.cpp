@@ -18,16 +18,9 @@ using namespace sf;
 
 
 void Juego(RenderWindow &window, Personaje &adan){
-    Outro finalizar;
-    
+   // Outro finalizar; 
     Boss lucy(Vector2f{400,400});
-    //Barrera primero(Vector2f{200,0});
-    //PisoLava segundo(Vector2f{400,460});
-    //segundo.setExtention(100);
     vector<Barrera>obstaculos;
-
-    //obstaculos.push_back(primero);
-    //obstaculos.push_back(segundo);
     vector<Enemigo>hongos;
     Enemigo nuevo(Vector2f{448,136});
     nuevo.movimiento=false;
@@ -38,17 +31,8 @@ void Juego(RenderWindow &window, Personaje &adan){
         Enemigo* serpiente= new Rapido(primero);
         hongos.push_back(*serpiente);
     }
-    // for(int i=0;i<3;i++){
-    //     int primero=rand() %350+200;
-    //     Fuerte* serpiente= new Fuerte(primero);
-    //     hongos.push_back(*serpiente);
-    // }
 
     
-    
-    
-    // primero=rand() %400+100;
-    // Enemigo lilith(primero);
     vector<Principal*>dropeadas;
     vector<Plataforma> plataformeo;
 
@@ -89,20 +73,7 @@ void Juego(RenderWindow &window, Personaje &adan){
     obstaculos.push_back(lava);
 
 
-    pared.actualTexture.setPosition(Vector2f{5600,0});
-    obstaculos.push_back(pared);
-    pared.actualTexture.setPosition(Vector2f{5864,0});
-    obstaculos.push_back(pared);
-    pared.actualTexture.setPosition(Vector2f{6000,0});
-    obstaculos.push_back(pared);
-    pared.actualTexture.setPosition(Vector2f{6200,0});
-    obstaculos.push_back(pared);
-    pared.actualTexture.setPosition(Vector2f{6400,0});
-    obstaculos.push_back(pared);
-    pared.actualTexture.setPosition(Vector2f{6600,0});
-    obstaculos.push_back(pared);
-    // pared.actualTexture.setPosition(Vector2f{5600,0});
-    // obstaculos.push_back(pared);
+    
 
 
     
@@ -121,14 +92,14 @@ void Juego(RenderWindow &window, Personaje &adan){
     bool si=false;
     Plataforma* tocando;
 
-    SoundBuffer buffer;
-    if (!buffer.loadFromFile("assets/principal.mp3"))
-    {
-        cout << "No funciona la musica" << endl;
-    }
-    Sound sound;
-    sound.setBuffer(buffer);
-    sound.play();
+    // SoundBuffer buffer;
+    // if (!buffer.loadFromFile("assets/principal.mp3"))
+    // {
+    //     cout << "No funciona la musica" << endl;
+    // }
+    // Sound sound;
+    // sound.setBuffer(buffer);
+    // sound.play();
 
 
     adan.drawTo(window);
@@ -189,19 +160,6 @@ void Juego(RenderWindow &window, Personaje &adan){
                   
                     cout<<atras.getA()<<" "<<adan.actualTexture.getPosition().y<<endl;
                     
-                    //cout<<adan.getPosition().y<<endl;
-                    //cout<<adan.vida<<" "<<serpiente.vida<<endl<<atras.getA();
-                    // std::cout<<atras.getA()<<std::endl;
-                    // std::cout<<adan.actualTexture.getPosition().x<<std::endl;
-                    //std::cout<<adan.contRecarga<<std::endl;
-                    //std::cout<<adan.pistola->municion<<std::endl;
-                    // std::cout<<base.getPosition().x<<" "<<base.getPosition().y<<endl;
-                    // std::cout<<adan.getPosition().x<<" "<<adan.getPosition().y<<endl;
-                    // for(int i=0;i<adan.pistola->existentes.size();i++){
-                        
-                    //     //std::cout<<"disparo "<<i+1<<": "<<adan.pistola->existentes[i]->getPosition().x<<" "<<adan.pistola->existentes[i]->getPosition().x<< " direccion x:"<<adan.pistola->existentes[i]->getDireccion().x<<" direccion y:"<<adan.pistola->existentes[i]->getDireccion().y<<std::endl;
-                    // }// modificalo para ver que esta pasando, por que no guarda el ultimo disparo, por que no detecta cual fue la ultima etc,
-
                 }
                 if(event.key.code==Keyboard::R){
                     recargar=true;
@@ -389,7 +347,7 @@ void Juego(RenderWindow &window, Personaje &adan){
         if(adan.boss){
             
             window.clear();
-            finalizar.fin(window);
+          //  finalizar.fin(window);
             window.display();
             return;
         }
@@ -442,95 +400,7 @@ void createEmpty() {
 }
 
 
-void readAndWriteNames(bool escribir, Personaje adan) {
-
-
-    registro registros[5];
-
-
-    std::string filename = "assets/score.bin";
-
-    std::ifstream in(filename, std::ios::binary);
-  
-    for (int i = 0; i < 5; i++) {
-        in.read(reinterpret_cast<char* >(&(registros[i])), sizeof(registro));
-    }
-    in.close();
-
-    if(!escribir){
-        for (int i = 0; i < 5; i++) {
-
-        std::cout << registros[i].char1 << registros[i].char2 << registros[i].char3 << " score: " << registros[i].score << "\n";
-
-    }
-    cout<<endl;
-}
-    
-
-    if(escribir){
-        string nombre;
-        otra:
-        std::cout << "escribe tres letras"<<endl;
-        cin>>nombre;
-        if (nombre.size()>3){
-            cout<<" solo 3 letras"<<endl;
-            goto otra;
-        }
-    // registros[3].char1 = 'A';
-    // registros[3].char2 = 'A';
-    // registros[3].char3 = 'A';
-
-    // registros[3].score = 10.10f;
-    int este=5;
-    for(int i=4;i>=0;i--){
-        if(registros[i].score<=adan.puntaje)este--;
-    }
-    if(este<5){
-        for(int i=4;i>este;i--){
-            registros[i]=registros[i-1];        
-        }
-    }
-    registros[este].char1=nombre[0];
-    registros[este].char2=nombre[1];
-    registros[este].char3=nombre[2];
-    registros[este].score=adan.puntaje;
-
-        
-
-
-    std::ofstream out(filename, std::ios::binary);
-
-    for (int i = 0; i < 5; i++) {
-        out.write(reinterpret_cast<const char*>(&(registros[i])), sizeof(registro));
-    }
-
-    out.close();
-
-
-    std::cout << "Writing updated records\n";
-
-
-    for (int i = 0; i < 5; i++) {
-
-        std::cout << registros[i].char1 << registros[i].char2 << registros[i].char3 << " score: " << registros[i].score << "\n";
-
-    }
-
-    }
-    
-
-
-}
-
-
-
-// int main()
-// {
-    
-
-//     createEmpty();
-//     readAndWriteNames();
-// }
+// 
 
 
 int main()
@@ -559,13 +429,13 @@ int main()
                     if(x==1){
                         Juego(window,adan);
                         if(adan.boss){
-                            readAndWriteNames(escribir,adan);
+                            //readAndWriteNames(escribir,adan);
                         }
                         window.close();
                     }
                     if(x==2){
                          escribir=false;
-                        readAndWriteNames(escribir,adan);
+                        //readAndWriteNames(escribir,adan);
                         escribir=true;
                        
                     }
@@ -583,4 +453,3 @@ int main()
     //Juego(window,adan);
     return 0;
 }
-
