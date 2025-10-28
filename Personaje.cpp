@@ -54,23 +54,12 @@ Personaje::Personaje(int vida){
     
 }
 
-void Personaje::update(int &x, int y/*, int danio, bool piso*/, Fondo &paisaje,vector<Plataforma>&piso, vector<Enemigo> &serpiente, vector<Barrera> &obstaculos, Boss &lucy){
+void Personaje::update(int &x, int y/*, int danio, bool piso*/, Fondo &paisaje){
     
     if((this->actualTexture.getPosition().x<225 && (x==1|| x==3) || (paisaje.getA()>=9500 && this->actualTexture.getPosition().x<450 && x==1  ))){
         this->actualTexture.setPosition(this->actualTexture.getPosition().x+x,this->actualTexture.getPosition().y);
         int x2=0;
-        for(int i=0;i<serpiente.size();i++){
-            serpiente[i].update(this,x2,y);
-            if(serpiente[i].pistola->base==false){
-                serpiente[i].pistola->update(serpiente[i].actualTexture.getPosition(),0,y,this->vista,paisaje.getA());
-                
-            }else{
-                serpiente[i].pistola->update(serpiente[i].actualTexture.getPosition(),0,y,Vector2f {0,-1},paisaje.getA());
-                
-            }
-            
-            
-        }
+      
         if(paisaje.getA()>=9500){
             this->boss=true;
         }
@@ -84,21 +73,10 @@ void Personaje::update(int &x, int y/*, int danio, bool piso*/, Fondo &paisaje,v
         if(this->actualTexture.getPosition().x>=225 && (x==1|| x==3) && paisaje.getA()<9500 ){
             
             paisaje.desplaza(x);
-            for(int i=0;i<piso.size();i++)piso[i].desplazamiento(x);
+           
             
-            lucy.mover(x);
-            for(int i=0;i<serpiente.size();i++){
-                serpiente[i].update(this,x,y);
-          
-                serpiente[i].pistola->update(serpiente[i].actualTexture.getPosition(),x,y,this->vista,paisaje.getA());
-                
-            }
-            for(int i=0;i<obstaculos.size();i++){
-                obstaculos[i].movimiento(x);
-            }
-            if(paisaje.getA()==9800){
-            this->boss=true;
-            }
+           
+            
             
             
         }
@@ -106,25 +84,14 @@ void Personaje::update(int &x, int y/*, int danio, bool piso*/, Fondo &paisaje,v
     if(this->actualTexture.getPosition().x>0 && (x==-1||x==-3) ){
         this->actualTexture.setPosition(this->actualTexture.getPosition().x+x,this->actualTexture.getPosition().y);
         int x2=0;
-        for(int i=0;i<serpiente.size();i++){
-            serpiente[i].update(this,x2,y);
-            serpiente[i].pistola->update(serpiente[i].actualTexture.getPosition(),0,y,this->vista,paisaje.getA());
-        }
+       
         
         
         
     }else{
         if(this->actualTexture.getPosition().x<=0 && (x==-1|| x==-3) && paisaje.getA()>0 && !boss){
             paisaje.desplaza(x);
-            for(int i=0;i<piso.size();i++)piso[i].desplazamiento(x);
-            lucy.mover(x);
-            for(int i=0;i<serpiente.size();i++){
-                serpiente[i].update(this,x,y);
-                serpiente[i].pistola->update(serpiente[i].actualTexture.getPosition(),x,y,this->vista,paisaje.getA());
-            }
-            for(int i=0;i<obstaculos.size();i++){
-                obstaculos[i].movimiento(x);
-            }
+            
            
         }
     }
@@ -137,14 +104,6 @@ void Personaje::update(int &x, int y/*, int danio, bool piso*/, Fondo &paisaje,v
     
     //this->actualTexture.setPosition(this->actualTexture.getPosition().x+x,this->actualTexture.getPosition().y+y);
    
-    if(x==0){
-        for(int i=0;i<serpiente.size();i++){
-            serpiente[i].update(this,x,y);
-            serpiente[i].pistola->update(serpiente[i].actualTexture.getPosition(),x,y,this->vista,paisaje.getA());
-        }
-         
-          
-    }
 
    if(this->pistola!=nullptr)this->pistola->update(this->actualTexture.getPosition(), x, y, this->vista,paisaje.getA());
    if(this->vida==0)this->muerto=true;
@@ -184,31 +143,8 @@ void Personaje::saltar(int &y){
         return;
     }
 
-    // if(this->salto==false && !base.toca(*this)){
-    //             //cout<<"sube"<<endl;
-    //             y=-1;
-                
-    //             if(this->contSalto==100){
-    //                 this->contSalto=0;
-    //                 this->salto=true;
-    //                 click=false;
-    //             }
-    //             this->contSalto++;
-    //         }else{
-                
-    //             if(base.toca(*this) ^ !click )y=0;
-    //             //cout<<"queda"<<endl;
-                
-    //             // if(base.colision(*this,x,y,saltando)){
-    //             //     this->siguienteS=true;
-    //             //     this->
-    //             // }
-    //         }
-    //         if(this->actualTexture.getPosition().y==400 || base.eta==true){
-              
-    //            this->siguienteS=true;
-    //         }
-            
+   
+
             
 }
 

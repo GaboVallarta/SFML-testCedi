@@ -18,18 +18,12 @@ using namespace sf;
 
 
 void Juego(RenderWindow &window, Personaje &adan){
-   // Outro finalizar; 
-    Boss lucy(Vector2f{400,400});
-    vector<Barrera>obstaculos;
-    vector<Enemigo>hongos;
-    Enemigo nuevo(Vector2f{448,136});
-    nuevo.movimiento=false;
-    hongos.push_back(nuevo);
+
     
     for(int i=0;i<3;i++){
         int primero=(rand() %350)+1000;
         Enemigo* serpiente= new Rapido(primero);
-        hongos.push_back(*serpiente);
+        
     }
 
     
@@ -38,12 +32,7 @@ void Juego(RenderWindow &window, Personaje &adan){
 
 
     
-    Plataforma base2(Vector2f{400,200});
-    Plataforma base3(Vector2f{300,350});
-    Plataforma base(Vector2f{650,350});
-    plataformeo.push_back(base);
-    plataformeo.push_back(base2);
-    plataformeo.push_back(base3);
+
   
     
     vector<int>lista;
@@ -55,29 +44,9 @@ void Juego(RenderWindow &window, Personaje &adan){
             if(lista[i]==random)goto otra;
         }
         Volador* nuevoEnemigo= new Volador(Vector2f{plataformeo[random].actualTexture.getPosition().x+40,plataformeo[random].actualTexture.getPosition().y-70 });
-        hongos.push_back(*nuevoEnemigo);
+        
 
-    }
-
-    
-    Barrera pared(Vector2f{5000,0});
-    PisoLava lava(Vector2f{4500,450});
-    lava.setExtention(300);
-    obstaculos.push_back(pared);
-    obstaculos.push_back(lava);
-
-    pared.actualTexture.setPosition(Vector2f{5250,0});
-    lava.actualTexture.setPosition(Vector2f{5000,450});
-    lava.setExtention(2000);
-    obstaculos.push_back(pared);
-    obstaculos.push_back(lava);
-
-
-    
-
-
-    
-  
+    } 
 
     Fondo atras;
     int x=0,y=0;
@@ -92,15 +61,7 @@ void Juego(RenderWindow &window, Personaje &adan){
     bool si=false;
     Plataforma* tocando;
 
-    // SoundBuffer buffer;
-    // if (!buffer.loadFromFile("assets/principal.mp3"))
-    // {
-    //     cout << "No funciona la musica" << endl;
-    // }
-    // Sound sound;
-    // sound.setBuffer(buffer);
-    // sound.play();
-
+    
 
     adan.drawTo(window);
     while (window.isOpen())
@@ -247,7 +208,7 @@ void Juego(RenderWindow &window, Personaje &adan){
                 y=0;
                 adan.contSalto=0;
             }
-        } 
+        }
             
          
         /// NADA DE ESTO
@@ -277,70 +238,21 @@ void Juego(RenderWindow &window, Personaje &adan){
             }
             cout<<x<<endl;
         }
-        adan.update(x,y,atras,plataformeo,hongos,obstaculos,lucy);
-        for(int i=0;i<hongos.size();i++){
-            if(!hongos[i].getEstado() && hongos[i].aparecer(&adan))hongos[i].disparo(adan,x,y);
-        }
+        adan.update(x,y,atras);
+        
         
         
         atras.drawTo(window);
         if(!adan.muerto)adan.drawTo(window);
         if(adan.pistola!=nullptr)adan.pistola->drawTo(window);
-        for(int i=0;i<hongos.size();i++){
-            if(hongos[i].aparecer(&adan)){
-                hongos[i].drawTo(window);
-                hongos[i].pistola->drawTo(window);
-            }
-            
-        }
+       
         
-        for(int i=0;i<plataformeo.size();i++)plataformeo[i].drawTo(window);
+        
+        
         
 
+
         
-            for(int i=0;i<adan.pistola->existentes.size(); i-=-1){
-                for(int j=0;j<hongos.size();j++){
-                    adan.pistola->existentes[i]->trayectoria();
-                    adan.pistola->existentes[i]->Impacto(hongos[j].actualTexture,hongos[j].vida,hongos[j].getEstado());
-                    adan.pistola->existentes[i]->drawTo(window);
-                }
-                
-            
-            }
-        
-        for(int h=0;h<hongos.size();h++){
-            for(int i=0;i<hongos[h].pistola->existentes.size();i-=-1){
-                if(hongos[i].aparecer(&adan)){
-                    hongos[h].pistola->existentes[i]->trayectoria();
-                    hongos[h].pistola->existentes[i]->Impacto(adan.actualTexture,adan.vida,adan.muerto);
-                
-                    hongos[h].pistola->existentes[i]->drawTo(window);
-                }
-                
-        }
-        }
-        
-        for(int i=0;i<obstaculos.size();i++){
-            obstaculos[i].desaparecer();
-            obstaculos[i].golpe(adan);
-            obstaculos[i].drawTo(window);
-        }
-
-
-        lucy.disparo();
-
-
-        for(int i=0;i<lucy.cuernitos.size();i++){
-            for(int j=0;j<lucy.cuernitos[i].existentes.size();j++){
-                lucy.cuernitos[i].existentes[j]->trayectoria();
-                lucy.cuernitos[i].existentes[j]->Impacto(adan.actualTexture,adan.vida,adan.muerto);
-                lucy.cuernitos[i].existentes[j]->drawTo(window);
-            }
-        }
-        for(int i=0;i<lucy.cuernitos.size();i++){
-            lucy.cuernitos[i].drawTo(window);
-        }
-        lucy.drawTo(window);
         
         window.display();
         }

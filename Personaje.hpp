@@ -39,7 +39,7 @@ class Personaje{
 
         Personaje(int vida);
         void drawTo(RenderWindow &window);
-        void update(int &x, int y /*t danio, bool piso*/, Fondo &paisaje, vector<Plataforma> &piso, vector<Enemigo> &serpiente, vector<Barrera> &obstaculos, Boss &lucy);
+        void update(int &x, int y /*t danio, bool piso*/, Fondo &paisaje);
         void shot(Vector2f inicio, int ultima);
         Vector2f getPosition();
         void saltar(int &y);
